@@ -1,10 +1,12 @@
-
+.DS_Store
 **/.vscode
 build/
 target/
-
+.idea/
 
 **/*.env
 *.env
+*.pem
+.env.*
 
 application.properties
