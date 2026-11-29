@@ -1,0 +1,57 @@
+edition = "2023";
+option java_package = "kors.roma.dev";
+option java_multiple_files = true;
+option go_package = "test/go_progs/main";
+/*  
+    I copied this file quite a lot of times between
+    my different services, but ideally there is some repo sitting with files
+    and configuration just like this one, and each new service just pulls it 
+    from that repo 
+*/
+
+message AuthRequest{
+    string username = 1;
+    string password = 2;
+}
+
+message RegistrationReq{
+    string username = 1;
+    string password = 2;
+    string email = 3;
+}
+
+message AuthResponse{
+    bool authenticationSucceeded = 1;
+    string token = 2;
+}
+
+message RegistrationResponse{
+    bool success = 1;
+    string userid = 2;
+    int64 cretedAt = 3;
+}
+
+message JwksRequest{}
+
+message JwksResponse{
+    repeated JwkKey keys = 1;
+}
+message JwkKey{
+    string kty = 1;
+    string crv = 2;
+    string kid = 3;
+    string x   = 4;
+    int64  exp = 5;
+}
+
+service AuthService{
+    rpc AuthenticateUser (AuthRequest) returns (AuthResponse) {}
+}
+
+service RegService{
+    rpc RegisterUser (RegistrationReq) returns (RegistrationResponse) {}
+}
+
+service JwksService{
+    rpc GetJwks (JwksRequest) returns (JwksResponse) {}
+}

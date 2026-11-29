@@ -1,0 +1,29 @@
+{"properties": [{
+  "name": "app.rabbitmq.vhost",
+  "type": "java.lang.String",
+  "description": "rabbitmq.vhost"
+},{
+  "name": "app.rabbitmq.password",
+  "type": "java.lang.String",
+  "description": "rabbitmq.password"
+},{
+  "name": "app.rabbitmq.username",
+  "type": "java.lang.String",
+  "description": "rabbitmq.username"
+},{
+  "name": "app.rabbitmq.host",
+  "type": "java.lang.String",
+  "description": "rabbitmq.host"
+},{
+  "name": "app.rabbitmq.port",
+  "type": "java.lang.Integer",
+  "description": "rabbitmq.port"
+},{
+  "name": "app.redis.host",
+  "type": "java.lang.String",
+  "description": "redis host"
+},{
+  "name": "app.redis.port",
+  "type": "java.lang.Integer",
+  "description": "redis port"
+}]}

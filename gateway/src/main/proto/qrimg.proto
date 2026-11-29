@@ -1,0 +1,16 @@
+edition = "2023";
+
+option java_package = "kors.roma.dev";
+
+message QrImageRequest{
+    string url = 1;
+}
+
+message QrImageResponse{
+    string original_url = 1;
+    bytes image_bytes = 2;
+}
+
+service QrImageService{
+    rpc SendImages(stream QrImageRequest) returns (stream QrImageResponse) {}
+}

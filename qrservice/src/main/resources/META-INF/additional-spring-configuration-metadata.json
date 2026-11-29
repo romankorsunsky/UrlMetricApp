@@ -1,0 +1,12 @@
+{"properties": [
+  {
+    "name": "spring.urlshortener.port",
+    "type": "java.lang.String",
+    "description": "url-service.port'"
+  },
+  {
+    "name": "spring.urlshortener.host",
+    "type": "java.lang.String",
+    "description": "url-service.host'"
+  }
+]}

@@ -1,0 +1,10 @@
+
+**/.vscode
+build/
+target/
+
+
+**/*.env
+*.env
+
+application.properties

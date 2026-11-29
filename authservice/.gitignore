@@ -1,0 +1,8 @@
+
+#   my data - sharing is nono
+**/*.env
+**/*.properties
+
+#   keys for signing Tokens, TLS and mTLS
+**/*.pem
+**/*.srl
