@@ -25,10 +25,8 @@ public class QrService extends QrImageServiceGrpc.QrImageServiceImplBase{
 
             @Override
             public void onNext(QrImageRequest value) {
-                
                 try{
                     if(!value.hasUrl()){
-                        System.out.println("ERROR IN URL;");
                         responseObserver.onError(
                             Status.INVALID_ARGUMENT.asException()
                         );
@@ -42,7 +40,6 @@ public class QrService extends QrImageServiceGrpc.QrImageServiceImplBase{
                     responseObserver.onNext(resp);
                 }
                 catch (Exception e){
-                    System.out.println("BAD ARGUMENT");
                     responseObserver.onError(
                         Status.INVALID_ARGUMENT.asException()
                     );

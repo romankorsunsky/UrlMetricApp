@@ -20,19 +20,20 @@ import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
 import com.google.zxing.WriterException;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
-import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
-import software.amazon.awssdk.core.sync.RequestBody;
-import software.amazon.awssdk.regions.Region;
-import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.model.GetObjectRequest;
-import software.amazon.awssdk.services.s3.model.PutObjectRequest;
-import software.amazon.awssdk.services.s3.model.S3Exception;
-import software.amazon.awssdk.services.s3.presigner.S3Presigner;
-import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
-import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
+// import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+// import software.amazon.awssdk.core.sync.RequestBody;
+// import software.amazon.awssdk.regions.Region;
+// import software.amazon.awssdk.services.s3.S3Client;
+// import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+// import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+// import software.amazon.awssdk.services.s3.model.S3Exception;
+// import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+// import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
+// import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 
 @Component
 public class QrGenUtil {
@@ -69,7 +70,7 @@ public class QrGenUtil {
         
         try {
             //create image
-            var bitMatrix = qrWriter.encode(longUrl, FORMAT, WIDTH, HEIGHT, hints);
+            BitMatrix bitMatrix = qrWriter.encode(longUrl, FORMAT, WIDTH, HEIGHT, hints);
             ByteArrayOutputStream os = new ByteArrayOutputStream();
             BufferedImage buffImg = MatrixToImageWriter.toBufferedImage(bitMatrix);
             ImageIO.write(buffImg,PNG_FORMAT,os);
