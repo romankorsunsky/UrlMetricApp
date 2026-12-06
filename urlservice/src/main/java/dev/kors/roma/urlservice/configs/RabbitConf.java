@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 
 import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
@@ -38,6 +39,7 @@ public class RabbitConf {
     // That's why we have a connection factory bean separate just in case for more
     // connections
     @Bean
+    @Lazy 
     @Qualifier("mainConnection")
     public Connection rabbitConnection(@Autowired ConnectionFactory connfac)
         throws IOException, TimeoutException

@@ -1,23 +1,44 @@
 package dev.kors.roma.urlservice;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+import static org.mockito.Mockito.mock;
 
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+
+import com.rabbitmq.client.Connection;
 
 import dev.kors.roma.urlservice.models.User;
 import dev.kors.roma.urlservice.repositories.LinkRepository;
 import dev.kors.roma.urlservice.repositories.UserRepository;
-import dev.kors.roma.urlservice.services.UrlService;
+import dev.kors.roma.urlservice.services.UrlProcessorService;
 
-@SpringBootTest
+@SpringBootTest(properties = {"grpc.server.port=0"})
 public class LinkRepoTests {
+
+    @TestConfiguration
+    static class FakeRabbitConfig {
+
+        @Bean
+        @Primary
+        @Qualifier("mainConnection")
+        Connection fakeRabbitConnection() {
+            // deep stubs: createChannel() returns a mock Channel,
+            // and calls on that channel return mocks too, instead of null
+            return mock(Connection.class, RETURNS_DEEP_STUBS);
+        }
+    }
 
     @ServiceConnection
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18-trixie");
@@ -29,7 +50,7 @@ public class LinkRepoTests {
     private UserRepository userRepo;
 
     @Autowired
-    private UrlService urlService;
+    private UrlProcessorService urlService;
     
     @Test
     void testLongUrlProjectionWorks() throws Exception{
