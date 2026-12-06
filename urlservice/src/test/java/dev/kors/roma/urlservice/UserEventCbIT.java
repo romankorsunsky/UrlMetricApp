@@ -171,6 +171,7 @@ public class UserEventCbIT {
                     }
                     
                 }));
+                fail();
         }
     }
 
@@ -211,6 +212,7 @@ public class UserEventCbIT {
         assertEquals(false, ids.isEmpty());
         logger.debug("got user with UUID: {}", ids.getFirst());
     }
+    
     @DynamicPropertySource
     static void grpcProperties(DynamicPropertyRegistry reg){
         reg.add("grpc.server.port", () -> SocketUtils.findAvailableTcpPort(8000));

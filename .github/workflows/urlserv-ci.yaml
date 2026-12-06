@@ -20,3 +20,6 @@ jobs:
 
       - name: TEST
         run: mvn test -B
+        
+      - name: verify
+        run: mvn verify

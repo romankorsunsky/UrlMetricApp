@@ -34,8 +34,6 @@ public class LinkRepoTests {
         @Primary
         @Qualifier("mainConnection")
         Connection fakeRabbitConnection() {
-            // deep stubs: createChannel() returns a mock Channel,
-            // and calls on that channel return mocks too, instead of null
             return mock(Connection.class, RETURNS_DEEP_STUBS);
         }
     }
