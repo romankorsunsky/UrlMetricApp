@@ -20,5 +20,5 @@ public interface UrlService {
      * @param shortUrl
      * @return Optional with the original URL we redirect to later.
      */
-    public Optional<String> getLongUrl(String shortUrl);
+    public Optional<String> getLongUrl(String shortUrlId);
 }

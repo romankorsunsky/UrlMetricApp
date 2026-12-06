@@ -2,7 +2,7 @@ on:
   push:
     branches: [dev]
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -17,5 +17,5 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
-      - name: build
+      - name: test
         run: mvn test -B

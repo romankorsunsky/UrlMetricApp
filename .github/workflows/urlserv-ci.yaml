@@ -1,0 +1,22 @@
+on:
+  push:
+    branches: [dev]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: urlservice
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: maven
+
+      - name: TEST
+        run: mvn test -B

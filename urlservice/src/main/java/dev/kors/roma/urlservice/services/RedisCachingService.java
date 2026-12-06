@@ -28,12 +28,12 @@ public class RedisCachingService implements CachingService{
     }
 
     /**
-     *  @param shortUrl - the shortened url, serves as a key
+     *  @param shortUrlId - the shortened url, serves as a key
      *  @param longUrl - the value we want to cache actually
         @param ttl - TTL in seconds
      */
     @Override
-    public void put(String shortUrl,String longUrl,long ttl) 
+    public void put(String shortUrlId,String longUrl,long ttl) 
         throws RuntimeException
     {
         StatefulRedisConnection<String,String> conn = null;
@@ -42,7 +42,7 @@ public class RedisCachingService implements CachingService{
             RedisCommands<String,String> commands = conn.sync();
             SetArgs args = new SetArgs();
             args.ex(ttl);
-            commands.set(shortUrl, longUrl, args);
+            commands.set(shortUrlId, longUrl, args);
         }        
         catch (Exception e){
             throw new RuntimeException();

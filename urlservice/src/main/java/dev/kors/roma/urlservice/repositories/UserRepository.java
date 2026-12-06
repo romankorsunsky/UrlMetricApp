@@ -8,7 +8,4 @@ import org.springframework.stereotype.Repository;
 import dev.kors.roma.urlservice.models.User;
 
 @Repository
-public interface UserRepository extends CrudRepository<User,UUID>{
-
-}
-    
+public interface UserRepository extends CrudRepository<User,UUID>{ }

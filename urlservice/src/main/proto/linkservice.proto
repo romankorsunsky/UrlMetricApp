@@ -8,11 +8,11 @@ message ShortUrlCreateRequest {
 }
 
 message ShortUrlResponse {
-    string url = 1;
+    string urlId = 1;
 }
 
 message MatchingLongUrlRequest {
-    string url = 1;
+    string urlId = 1;
 }
 
 message MatchingLongUrlResponse {
