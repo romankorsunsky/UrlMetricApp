@@ -15,6 +15,7 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.test.context.DynamicPropertyRegistry;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import com.rabbitmq.client.Connection;
@@ -24,7 +25,14 @@ import dev.kors.roma.urlservice.repositories.LinkRepository;
 import dev.kors.roma.urlservice.repositories.UserRepository;
 import dev.kors.roma.urlservice.services.UrlProcessorService;
 
-@SpringBootTest(properties = {"grpc.server.port=0"})
+@SpringBootTest(properties = {"grpc.server.port=0",
+    "app.redis.host=localhost",
+    "app.redis.port=7667",
+    "app.rabbitmq.host=localhost",
+    "app.rabbitmq.port=5672",
+    "app.rabbitmq.vhost=/",
+    "app.rabbitmq.username=guest",
+    "app.rabbitmq.password=guest"})
 public class LinkRepoTests {
 
     @TestConfiguration
